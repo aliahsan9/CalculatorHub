@@ -1,0 +1,37 @@
+<section class="age-page min-vh-100 d-flex align-items-center py-5">
+  <div class="container py-5" data-aos="fade-up">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        
+        <!-- Page Heading -->
+        <div class="text-center mb-5">
+          <h2 class="fw-bold text-gradient">Age Calculator</h2>
+          <p class="lead text-light">
+            Quickly calculate your age in years, months, and days.  
+            Enter your date of birth and get instant results!
+          </p>
+        </div>
+
+        <!-- Calculator Card -->
+        <div class="card shadow-lg border-0 rounded-4">
+          <div class="card-body">
+            <h4 class="fw-bold text-center mb-4">Calculate Your Age</h4>
+            
+            <div class="mb-3">
+              <label class="form-label">Date of Birth</label>
+              <input type="date" class="form-control" [(ngModel)]="dob" />
+            </div>
+            
+            <button class="btn btn-primary me-2" (click)="calculate()">Calculate Age</button>
+            <button class="btn btn-outline-secondary" (click)="reset()">Reset</button>
+            
+            <div *ngIf="ageStr" class="mt-3 alert alert-info">
+              Your Age: {{ ageStr }}
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+ .privacy-page {
+  background: linear-gradient(135deg, #0b1f3a, #152f56, #1a3c6e);
+
+  .highlight {
+    color: #ffc107;
+    font-weight: 600;
+  }
+
+  .privacy-card {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    h1, h2, h3, h5 {
+      color: #fff;
+    }
+
+    p, li, small {
+      color: #e0e0e0;
+    }
+
+    .accordion-button {
+      color: #fff;
+      font-size: 1rem;
+      &:focus {
+        box-shadow: none;
+      }
+    }
+
+    .accordion-body {
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: underline;
+      transition: color 0.3s ease;
+      &:hover {
+        color: #ffd966;
+      }
+    }
+  }
+
+  // Responsive
+  @media (max-width: 768px) {
+    .privacy-card {
+      padding: 1.5rem;
+    }
+    h1 {
+      font-size: 1.8rem;
+    }
+  }
+}

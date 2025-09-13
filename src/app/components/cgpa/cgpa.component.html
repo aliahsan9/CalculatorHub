@@ -1,0 +1,81 @@
+<section class="cgpa-page min-vh-100 py-5">
+  <div class="container py-5" data-aos="fade-up">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+
+        <!-- Static Intro -->
+        <div class="text-center mb-5">
+          <h1 class="fw-bold text-gradient">CGPA Calculator</h1>
+          <p class="lead text-light mt-3">
+            Easily calculate your CGPA by adding subjects, grades, and credit hours.
+            Manage your subjects dynamically and get instant results.
+          </p>
+        </div>
+
+        <!-- CGPA Card -->
+        <div class="card shadow-lg rounded-4 cgpa-card p-4" data-aos="zoom-in">
+          <div class="card-body">
+
+            <!-- Title -->
+            <h2 class="fw-bold mb-4 text-center text-primary">Start Calculating</h2>
+
+            <!-- Dynamic Subjects Table -->
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-primary">
+                  <tr>
+                    <th>#</th>
+                    <th>Subject Name</th>
+                    <th>Grade (0-4)</th>
+                    <th>Credit Hours</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let subject of subjects; let i = index" [attr.data-aos]="'fade-up'" [attr.data-aos-delay]="i*100">
+                    <td>{{ i + 1 }}</td>
+                    <td>
+                      <input type="text" class="form-control" placeholder="Subject" [(ngModel)]="subject.name">
+                    </td>
+                    <td>
+                      <input type="number" class="form-control" min="0" max="4" step="0.01" [(ngModel)]="subject.grade">
+                    </td>
+                    <td>
+                      <input type="number" class="form-control" min="0" step="1" [(ngModel)]="subject.credit">
+                    </td>
+                    <td>
+                      <button class="btn btn-danger btn-sm" (click)="removeSubject(i)">
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Add Subject Button -->
+            <div class="text-center mb-3">
+              <button class="btn btn-success" (click)="addSubject()">
+                <i class="bi bi-plus-lg me-2"></i> Add Subject
+              </button>
+            </div>
+
+            <!-- Calculate CGPA -->
+            <div class="text-center">
+              <button class="btn btn-primary btn-lg" (click)="calculateCGPA()">
+                <i class="bi bi-calculator me-2"></i> Calculate CGPA
+              </button>
+            </div>
+
+            <!-- Result -->
+            <div class="mt-4 text-center" *ngIf="cgpa !== null">
+              <h4>Your CGPA is: <span class="text-success">{{ cgpa | number:'1.2-2' }}</span></h4>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>

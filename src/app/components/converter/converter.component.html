@@ -1,0 +1,76 @@
+<section class="converter-page min-vh-100 py-5">
+  <div class="container py-5" data-aos="fade-up">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+
+        <!-- Static Intro -->
+        <div class="text-center mb-5">
+          <h1 class="fw-bold text-gradient">Unit Converter</h1>
+          <p class="lead text-light mt-3">
+            Easily convert between different units of measurement such as length, weight, and temperature.
+          </p>
+        </div>
+
+        <!-- Converter Card -->
+        <div class="card shadow-lg rounded-4 converter-card p-4" data-aos="zoom-in">
+          <div class="card-body">
+
+            <!-- Title -->
+            <h2 class="fw-bold mb-4 text-center text-primary">Start Converting</h2>
+
+            <!-- Unit Type Selector -->
+            <div class="mb-4 text-center">
+              <label for="unitType" class="form-label fw-semibold">Select Unit Type</label>
+              <select id="unitType" class="form-select w-75 mx-auto"
+                [(ngModel)]="selectedType" (change)="updateUnits()">
+                <option *ngFor="let type of unitTypes" [value]="type">{{ type }}</option>
+              </select>
+            </div>
+
+            <!-- Conversion Inputs -->
+            <div class="row g-3 align-items-center justify-content-center mb-3">
+
+              <!-- Input Value -->
+              <div class="col-12 col-md-5">
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-calculator"></i></span>
+                  <input type="number" class="form-control" placeholder="Value"
+                    [(ngModel)]="inputValue" (input)="convert()">
+                </div>
+              </div>
+
+              <!-- From Unit -->
+              <div class="col-6 col-md-3">
+                <select class="form-select" [(ngModel)]="fromUnit" (change)="convert()">
+                  <option *ngFor="let unit of currentUnits" [value]="unit">{{ unit }}</option>
+                </select>
+              </div>
+
+              <!-- Arrow -->
+              <div class="col-12 col-md-1 text-center fs-4 text-primary">
+                <i class="bi bi-arrow-right-circle-fill"></i>
+              </div>
+
+              <!-- To Unit -->
+              <div class="col-6 col-md-3">
+                <select class="form-select" [(ngModel)]="toUnit" (change)="convert()">
+                  <option *ngFor="let unit of currentUnits" [value]="unit">{{ unit }}</option>
+                </select>
+              </div>
+
+            </div>
+
+            <!-- Result -->
+            <div class="text-center mt-4" *ngIf="result !== null">
+              <h4 class="text-success fw-bold">
+                Result: {{ result | number:'1.4-4' }} {{ toUnit }}
+              </h4>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>

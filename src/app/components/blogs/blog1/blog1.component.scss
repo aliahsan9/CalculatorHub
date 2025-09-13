@@ -1,0 +1,53 @@
+.blog-page {
+  background: #0b1f3a; // Dark blue background
+  color: #ffffff;
+
+  .blog-card {
+    background: #11294d; // Slightly lighter dark blue
+    border-radius: 1rem;
+    padding: 2rem;
+  }
+.list-unstyled li i.bi-check-circle-fill {
+  color: #ffc107; // yellow color
+}
+.list-unstyled li span {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+  h1, h3 {
+    color: #ffffff;
+  }
+
+  .lead, p, li {
+    color: #ffffff;
+  }
+
+  .table {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .btn-primary {
+    background: linear-gradient(90deg, #0d6efd, #00c9ff);
+    border: none;
+    transition: 0.3s ease-in-out;
+
+    &:hover {
+      background: linear-gradient(90deg, #00c9ff, #0d6efd);
+      transform: scale(1.05);
+    }
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 1.8rem;
+      text-align: center;
+    }
+  }
+}

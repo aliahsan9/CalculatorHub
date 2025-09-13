@@ -1,0 +1,152 @@
+<section class="home-page min-vh-100 d-flex align-items-center py-5">
+  <div class="container" data-aos="fade-up">
+    <div class="row gy-5">
+
+      <!-- LEFT: Main tools -->
+      <div class="col-lg-8">
+        <div class="card main-card shadow-lg border-0 rounded-4">
+          <div class="card-body p-5">
+            <h1 class="display-5 fw-bold mb-3 text-light">
+              Welcome to <span class="highlight">Calculator Hub</span>
+            </h1>
+            <p class="lead mb-4 text-light">
+              Your ultimate destination for <strong>fast, accurate & free calculators</strong>.  
+              Whether it’s <span class="highlight">Age, BMI, Loan, CGPA, Percentage</span> or other daily tools — we’ve got you covered!
+            </p>
+
+            <!-- ⭐ Ratings + Trust -->
+            <div class="rating-box mb-4 text-center text-md-start">
+              <div class="stars mb-2">
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+              </div>
+              <p class="small text-light-50 mb-0">
+                Rated <strong>5 Stars</strong> by users worldwide.  
+                Trusted & authenticated by real tech enthusiasts.
+              </p>
+            </div>
+
+            <!-- Tools Grid -->
+            <div class="row g-4">
+              <div class="col-6 col-md-4" *ngFor="let item of tools" data-aos="zoom-in" data-aos-delay="100">
+                <a [routerLink]="item.link" 
+                   class="card h-100 text-decoration-none tool-card shadow-sm">
+                  <div class="card-body d-flex align-items-center">
+                    <i class="bi fs-2 me-3 text-warning" [ngClass]="item.icon"></i>
+                    <div>
+                      <h6 class="fw-semibold mb-1 text-light">{{item.name}}</h6>
+                      <small class="text-light-50">{{item.desc}}</small>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Info card -->
+      <div class="col-lg-4">
+        <div class="card info-card shadow-lg border-0 rounded-4 text-center p-4" data-aos="fade-left">
+          <div class="card-body">
+            <h5 class="fw-bold mb-3 text-light">Why choose Calculator Hub?</h5>
+            <p class="text-light small mb-4">
+              Lightweight, mobile-first, and built for speed — perfect for quick one-off calculations.  
+              Works on <strong>desktop, tablet, and mobile</strong>.
+            </p>
+            <i class="bi bi-lightning-charge fs-1 text-warning"></i>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Features Section -->
+    <div class="row mt-5 text-center text-light">
+      <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+        <i class="bi bi-speedometer2 fs-1 text-warning"></i>
+        <h6 class="mt-2">Super Fast</h6>
+        <p class="small">Get instant results without waiting or page reloads.</p>
+      </div>
+      <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+        <i class="bi bi-phone fs-1 text-warning"></i>
+        <h6 class="mt-2">Mobile Friendly</h6>
+        <p class="small">Seamless experience across all devices and screen sizes.</p>
+      </div>
+      <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="400">
+        <i class="bi bi-shield-check fs-1 text-warning"></i>
+        <h6 class="mt-2">Secure & Reliable</h6>
+        <p class="small">No sign-ups needed, no personal data collected.</p>
+      </div>
+    </div>
+
+    <!-- How it Works Section -->
+    <div class="row mt-5">
+      <div class="col text-center text-light">
+        <h2 class="fw-bold mb-3">How it Works?</h2>
+        <p class="lead mb-4">
+          Choose a calculator, enter your values, and get instant, accurate results.  
+          It's simple, fast, and always free!
+        </p>
+      </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="row mt-5">
+      <div class="col-lg-8 mx-auto text-light">
+        <h3 class="fw-bold mb-4 text-center">Frequently Asked Questions</h3>
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item bg-transparent border rounded-3 mb-2">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                Is Calculator Hub free to use?
+              </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-light small">
+                Yes, all our tools are 100% free and always will be.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item bg-transparent border rounded-3 mb-2">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                Do I need to sign up to use the calculators?
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-light small">
+                No sign-up or login is required. Just open and use instantly.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item bg-transparent border rounded-3 mb-2">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed bg-transparent text-light" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                Can I use it on my mobile?
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-light small">
+                Absolutely! All tools are responsive and optimized for mobile devices.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call-to-Action -->
+    <div class="row mt-5 text-center">
+      <div class="col">
+        <h3 class="fw-bold text-light">Start Calculating Smarter Today!</h3>
+        <p class="text-light mb-3">Choose a calculator and get instant, accurate results for free.</p>
+        <a routerLink="/converter" class="btn btn-warning fw-semibold px-4 py-2 rounded-pill">Explore Tools</a>
+      </div>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,94 @@
+// Variables
+$primary-color: #0d6efd;
+$secondary-color: #6c757d;
+$page-bg: linear-gradient(135deg, #0b1f3a, #142850);
+$shadow-color: rgba(0, 0, 0, 0.1);
+
+// Page Background
+.loan-page {
+  background: $page-bg;
+  color: #fff;
+
+  .text-gradient {
+    background: linear-gradient(90deg, #0d6efd, #00c9ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 1rem;
+    box-shadow: 0 8px 20px $shadow-color;
+    backdrop-filter: blur(8px);
+    color: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px $shadow-color;
+    }
+
+    .form-label {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .input-group-text {
+      background-color: $primary-color;
+      color: #fff;
+      border: none;
+      border-radius: 0.5rem 0 0 0.5rem;
+    }
+
+    input.form-control {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 0 0.5rem 0.5rem 0;
+
+      &:focus {
+        border-color: $primary-color;
+        box-shadow: 0 0 0 0.2rem rgba($primary-color, 0.25);
+        outline: none;
+      }
+
+      &::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+      }
+    }
+
+    button.btn {
+      border-radius: 0.5rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    .text-success {
+      color: #4ade80 !important; // lighter green for dark bg
+      font-weight: 600;
+    }
+  }
+}
+
+// Responsive Adjustments
+@media (max-width: 576px) {
+  .loan-page {
+    h2 {
+      font-size: 1.6rem;
+    }
+
+    .input-group-text i {
+      font-size: 1rem;
+    }
+
+    button.btn {
+      width: 100%;
+    }
+  }
+}

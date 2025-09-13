@@ -1,0 +1,39 @@
+<nav class="navbar navbar-expand-lg navbar-dark shadow-lg custom-navbar" data-aos="fade-down">
+  <div class="container">
+    <!-- Brand -->
+    <a class="navbar-brand d-flex align-items-center fw-bold fs-4" routerLink="/">
+      <i class="bi bi-calculator-fill me-2 fs-3"></i>
+      <span>Calculator Hub</span>
+    </a>
+
+    <!-- Hamburger -->
+    <button class="navbar-toggler" type="button" (click)="toggleSidebar()">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Desktop nav links -->
+    <div class="collapse navbar-collapse d-none d-lg-flex" id="navmenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item" *ngFor="let link of navLinks">
+          <a class="nav-link" [routerLink]="link.path" routerLinkActive="active-link">
+            {{ link.label }}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Mobile sidebar overlay -->
+  <div class="mobile-sidebar" [class.open]="sidebarOpen">
+    <ul>
+      <li *ngFor="let link of navLinks">
+        <a [routerLink]="link.path" (click)="closeSidebar()" routerLinkActive="active-link">
+          {{ link.label }}
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Overlay background -->
+  <div class="sidebar-backdrop" *ngIf="sidebarOpen" (click)="closeSidebar()"></div>
+</nav>

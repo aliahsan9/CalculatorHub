@@ -1,0 +1,45 @@
+.blog-page {
+  background: linear-gradient(135deg, #0b1f3a, #152f56, #1a3c6e);
+  min-height: 100vh;
+
+  h1, h3, h4 {
+    color: #fff;
+  }
+
+  p, span, li {
+    color: #e0e0e0;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  ul li i, ol li i {
+    color: #ffc107;
+  }
+
+  .list-group-item {
+    background: transparent;
+    border: none;
+    padding-left: 0;
+  }
+
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 1.8rem;
+    }
+    ol li, ul li {
+      font-size: 0.95rem;
+    }
+  }
+
+  @media (max-width: 576px) {
+    h1 {
+      font-size: 1.5rem;
+    }
+    ol li, ul li {
+      font-size: 0.85rem;
+    }
+  }
+}
